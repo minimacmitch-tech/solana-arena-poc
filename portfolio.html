@@ -129,6 +129,10 @@
         <li><span class="num">4</span>runnable PoCs</li>
         <li><span class="num">2</span>production protocols reviewed</li>
       </ul>
+      <ul class="stats" style="margin-top:10px;">
+        <li><a href="https://github.com/minimacmitch-tech/solana-arena-poc" target="_blank" rel="noopener">github.com/minimacmitch-tech/solana-arena-poc ↗</a></li>
+        <li><a href="https://github.com/minimacmitch-tech/midnight-audit-harness" target="_blank" rel="noopener">github.com/minimacmitch-tech/midnight-audit-harness ↗</a></li>
+      </ul>
     </header>
 
     <hr class="rule">
@@ -153,37 +157,37 @@
               <td><span class="target">FrankSol · stake_v2</span></td>
               <td><span class="vuln"><code>sol_to_franksol</code> divides before multiplying → staking DoS + mispricing</span></td>
               <td><span class="chip crit">Critical</span></td>
-              <td><span class="proof">poc_sol_to_franksol.mjs</span></td>
+              <td><a class="proof" href="https://github.com/minimacmitch-tech/solana-arena-poc/blob/0ae85f2475e3650fb65b3785d2b0d30b3d6144fb/poc_sol_to_franksol.mjs" target="_blank" rel="noopener">poc_sol_to_franksol.mjs ↗</a></td>
             </tr>
             <tr class="sv-crit">
               <td><span class="target">FrankSol · stake_v2</span></td>
               <td><span class="vuln"><code>withdraw_from_yield</code> applies yield PnL with inverted sign → insolvency</span></td>
               <td><span class="chip crit">Critical</span></td>
-              <td><span class="proof">poc_pnl_inversion.mjs</span></td>
+              <td><a class="proof" href="https://github.com/minimacmitch-tech/solana-arena-poc/blob/0ae85f2475e3650fb65b3785d2b0d30b3d6144fb/poc_pnl_inversion.mjs" target="_blank" rel="noopener">poc_pnl_inversion.mjs ↗</a></td>
             </tr>
             <tr class="sv-crit">
               <td><span class="target">stake-flow</span></td>
               <td><span class="vuln"><code>unstake_locked</code> ignores <code>reward_debt</code> → reward double-claim → vault drain</span></td>
               <td><span class="chip crit">Critical</span></td>
-              <td><span class="proof">poc_stakeflow_double_claim.mjs</span></td>
+              <td><a class="proof" href="https://github.com/minimacmitch-tech/solana-arena-poc/blob/0ae85f2475e3650fb65b3785d2b0d30b3d6144fb/poc_stakeflow_double_claim.mjs" target="_blank" rel="noopener">poc_stakeflow_double_claim.mjs ↗</a></td>
             </tr>
             <tr class="sv-high">
               <td><span class="target">Zenon</span></td>
               <td><span class="vuln"><code>escape_amount</code> validated against wrong (unset) field → curve funds locked</span></td>
               <td><span class="chip high">High</span></td>
-              <td><span class="proof">poc_zenon_escape_amount.mjs</span></td>
+              <td><a class="proof" href="https://github.com/minimacmitch-tech/solana-arena-poc/blob/0ae85f2475e3650fb65b3785d2b0d30b3d6144fb/poc_zenon_escape_amount.mjs" target="_blank" rel="noopener">poc_zenon_escape_amount.mjs ↗</a></td>
             </tr>
             <tr class="sv-med">
               <td><span class="target">Zenon</span></td>
               <td><span class="vuln"><code>initialize_market</code> has no authority check → anyone creates markets</span></td>
               <td><span class="chip med">Medium</span></td>
-              <td><span class="proof src">source review</span></td>
+              <td><a class="proof src" href="https://github.com/minimacmitch-tech/solana-arena-poc/blob/0ae85f2475e3650fb65b3785d2b0d30b3d6144fb/FINDINGS_others.md#L48-L52" target="_blank" rel="noopener">source review ↗</a></td>
             </tr>
             <tr class="sv-crit">
               <td><span class="target">MissionX</span></td>
               <td><span class="vuln">Unconstrained <code>init</code> owner (literal <code>// TODO</code>) → protocol takeover</span></td>
               <td><span class="chip crit">Critical</span></td>
-              <td><span class="proof src">source review</span></td>
+              <td><a class="proof src" href="https://github.com/minimacmitch-tech/solana-arena-poc/blob/0ae85f2475e3650fb65b3785d2b0d30b3d6144fb/FINDINGS_others.md#L63-L70" target="_blank" rel="noopener">source review ↗</a></td>
             </tr>
           </tbody>
         </table>
@@ -204,6 +208,7 @@
           <div class="stat"><b>128,000</b><span>randomized op sequences</span></div>
           <p>Built a stateful invariant fuzzer in Foundry — two solvency invariants plus a reentrancy attacker across takes, liquidations, bad-debt realization, fee claims, and callback reentrancy.</p>
           <span class="verdict">0 invariant violations</span>
+          <p style="margin-top:12px;"><a href="https://github.com/minimacmitch-tech/midnight-audit-harness/blob/cc882baaf5e16de50509c8eb64b087833409c8d0/SolvencyInvariant.t.sol" target="_blank" rel="noopener">SolvencyInvariant.t.sol ↗</a></p>
         </article>
         <article class="card">
           <div class="name">MarginFi v2</div>
@@ -234,9 +239,16 @@
       <p>Morpho and MarginFi are real, audited protocols; the clean results reflect genuine review, not lack of effort. Stating scope plainly is the point — it's what a serious audit team wants to see.</p>
     </aside>
 
+    <section class="note" style="margin-top:0;">
+      <b>Contest platform profiles</b>
+      <p>Not yet registered on Code4rena, Sherlock, or CodeHawks — no live submission exists yet, so there's nothing to link honestly. First target: <a href="https://audits.sherlock.xyz" target="_blank" rel="noopener">Sherlock</a>, entering an active contest to start a real, verifiable track record.</p>
+    </section>
+
+    <hr class="rule">
+
     <footer>
-      <strong style="color:var(--ink)">Next:</strong> building a public track record via <a href="https://codehawks.cyfrin.io/first-flights">CodeHawks First Flights</a> → Code4rena / Sherlock contests.
-      Findings, write-ups, and runnable PoCs live in <span class="path">~/Desktop/solana-arena-poc</span>; the Foundry harness in <span class="path">~/Desktop/midnight-audit-harness</span>.
+      <strong style="color:var(--ink)">Source:</strong> <a href="https://github.com/minimacmitch-tech/solana-arena-poc" target="_blank" rel="noopener">github.com/minimacmitch-tech/solana-arena-poc</a> (findings, write-ups, runnable PoCs) ·
+      <a href="https://github.com/minimacmitch-tech/midnight-audit-harness" target="_blank" rel="noopener">github.com/minimacmitch-tech/midnight-audit-harness</a> (Foundry invariant fuzzer).
     </footer>
   </div>
 </div>
